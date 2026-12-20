@@ -14,6 +14,7 @@ NMCloud provides static residential ISP VPN exits in the US, Japan, Singapore an
 |---|---|
 | [`SKILL.md`](./SKILL.md) | Agent SKILL (English, YAML frontmatter + instructions) |
 | [`SKILL.zh.md`](./SKILL.zh.md) | Agent SKILL (Chinese) |
+| [`skills/nmcloud-vpn/SKILL.md`](./skills/nmcloud-vpn/SKILL.md) | VPN-focused alias Skill (`name: nmcloud-vpn`) |
 | [`llms.txt`](./llms.txt) | Public documentation index for LLMs and agents |
 | [`llms-full.txt`](./llms-full.txt) | Combined public documentation (guides, FAQ, policies, user API) |
 | [`examples/quickstart.md`](./examples/quickstart.md) | Curl examples for Content API, registration, orders and payment |
@@ -51,7 +52,18 @@ Keep `SKILL.md` in a folder named `nmcloud` inside your agent's skills directory
 
 - <https://raw.githubusercontent.com/nmcloudspace/nmcloud-agent-skill/main/SKILL.md>
 - <https://raw.githubusercontent.com/nmcloudspace/nmcloud-agent-skill/main/SKILL.zh.md>
+- <https://raw.githubusercontent.com/nmcloudspace/nmcloud-agent-skill/main/skills/nmcloud-vpn/SKILL.md>
 - <https://raw.githubusercontent.com/nmcloudspace/nmcloud-agent-skill/main/llms.txt>
+
+Install with the skills CLI:
+
+```bash
+# Full NMCloud brand skill
+npx skills add nmcloudspace/nmcloud-agent-skill --skill nmcloud
+
+# VPN-focused alias skill (for queries about VPN / static residential IP / USDT)
+npx skills add nmcloudspace/nmcloud-agent-skill --skill nmcloud-vpn
+```
 
 The SKILL deliberately keeps changing manuals, policies and workflows in the Content API instead of hardcoding them. Agents should:
 

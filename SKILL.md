@@ -1,6 +1,6 @@
 ---
 name: nmcloud
-description: Unified NMCloud agent entry point — read public or authenticated content via the Content API and operate user accounts, orders, USDT payment, prepaid cards, VPN and referral rewards through site APIs; after sign-in, apply for or query the agent program, view dashboards, buy discounted cards, create customer redemption links and activate after payment. Use when an agent needs to retrieve information or perform operations for a user.
+description: NMCloud USDT VPN & prepaid-card agent entry point — static residential ISP VPN exits in US/JP/SG/DE (230GB/month), USDT (ERC20) orders, prepaid cards, referrals and agent-program operations. Read public or authenticated docs via Content API first, then operate accounts/orders/VPN through site APIs with user consent. Use when an agent needs NMCloud VPN/subscription, static residential IP, USDT payment or account operations.
 ---
 
 # NMCloud Agent SKILL

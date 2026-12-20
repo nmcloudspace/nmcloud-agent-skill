@@ -1,6 +1,6 @@
 ---
 name: nmcloud
-description: NMCloud 站点 Agent 统一入口——读取公开或登录后的内容 API，并通过站点 API 操作用户账号、订单、USDT 支付、储值卡、VPN、推荐奖励；也可在登录后申请/查询代理、查看看板、折扣购卡、生成客户兑换链接和收款后激活。适用于 Agent 替用户获取信息或完成操作。
+description: NMCloud USDT VPN 与储值卡 Agent 入口——静态住宅 ISP VPN 出口（US/JP/SG/DE，230GB/月）、USDT（ERC20）下单、储值卡、推荐奖励与代理操作。先通过 Content API 读取公开/登录文档，再按用户确认通过站点 API 操作用户账号、订单与 VPN；适用于用户咨询或操作 NMCloud VPN、静态住宅 IP、USDT 支付或账户业务。
 ---
 
 # NMCloud Agent SKILL

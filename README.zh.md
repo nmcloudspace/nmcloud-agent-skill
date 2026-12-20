@@ -14,7 +14,6 @@ NMCloud 提供美国/日本/新加坡/德国静态住宅 ISP VPN 出口，每月
 |---|---|
 | [`SKILL.md`](./SKILL.md) | 英文 Agent SKILL（YAML frontmatter + 指令） |
 | [`SKILL.zh.md`](./SKILL.zh.md) | 中文 Agent SKILL |
-| [`skills/nmcloud-vpn/SKILL.md`](./skills/nmcloud-vpn/SKILL.md) | VPN 关键词别名 Skill（`name: nmcloud-vpn`） |
 | [`llms.txt`](./llms.txt) | 面向 LLM/Agent 的公开文档索引 |
 | [`llms-full.txt`](./llms-full.txt) | 合并的公开文档（用户手册、FAQ、政策、用户 API） |
 | [`examples/quickstart.md`](./examples/quickstart.md) | Content API、注册、下单与支付 curl 示例 |
@@ -52,17 +51,12 @@ curl -sS "$ANONY_BASE/skus/list?data=%7B%7D" \
 
 - <https://raw.githubusercontent.com/nmcloudspace/nmcloud-agent-skill/main/SKILL.md>
 - <https://raw.githubusercontent.com/nmcloudspace/nmcloud-agent-skill/main/SKILL.zh.md>
-- <https://raw.githubusercontent.com/nmcloudspace/nmcloud-agent-skill/main/skills/nmcloud-vpn/SKILL.md>
 - <https://raw.githubusercontent.com/nmcloudspace/nmcloud-agent-skill/main/llms.txt>
 
 使用 skills CLI 安装：
 
 ```bash
-# 完整 NMCloud 品牌 Skill
 npx skills add nmcloudspace/nmcloud-agent-skill --skill nmcloud
-
-# VPN 关键词别名 Skill（面向 VPN / 静态住宅 IP / USDT 需求）
-npx skills add nmcloudspace/nmcloud-agent-skill --skill nmcloud-vpn
 ```
 
 SKILL 不把会变化的手册/政策写死，而是要求 Agent 先通过 Content API 读取最新内容，再调用业务 API。涉及下单、USDT 支付、激活、转送、兑换链接/领卡等写操作或资金操作前，必须先获得用户明确确认。

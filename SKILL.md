@@ -14,17 +14,17 @@ This SKILL is the agent-facing entry point for NMCloud. The site and SKILL share
 #    Local dev: read apiURL from the site's /config.js
 export ANONY_BASE="https://api.nmcloud.space"
 
-# 2) Token: reuse an existing token, or register/reuse an account to obtain one
-export ANONY_TOKEN="asan_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+# 2) Agent Token: load from your secret manager; never hardcode, print or commit it
+export ANONY_TOKEN="asan_..."   # replace with a token from your secret store
 
-curl -s -XPOST "$ANONY_BASE/ano/agent/register" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"mybot1","password":"Test12345","token_name":"agent"}'
-# → {"result":0,"data":{"token":"asan_...","name":"mybot1"}}
-#   Existing user + correct password: idempotently issues a new token; wrong password counts as a login failure
+# Only if the user explicitly asks to create or reuse an Agent account/token:
+# follow the current `api-user` guide from the Content API.
+# Ask the user first; use a strong password chosen by the user; never
+# auto-register accounts or reuse example credentials. Capture the returned
+# token directly into the secret manager and do not echo it into logs/history.
 ```
 
-**Security**: a token is equivalent to the account password; keep it in env vars only and never write it to logs/code/commits. If leaked, sign in with password to revoke it and issue a new one. Limits: 10 active tokens per user; 20 successful registrations per IP per day.
+**Security**: Treat an Agent Token as an account password. Ask the user before creating or using an account/token; store tokens only in a secret manager or protected environment; never put real tokens or passwords in prompts, shell history, logs, code or commits. If a token leaks, sign in with the password to revoke it and issue a new one. Limits: 10 active tokens per user; 20 successful registrations per IP per day.
 
 **Terminology**: an `Agent Token` is an API credential for the account, not an "agent program" role; the "Agent Program" is the site's reseller/prepaid-card distribution tier. They are different.
 
@@ -69,6 +69,9 @@ curl -s "$ANONY_BASE/content/doc?data=%7B%22slug%22%3A%22agent-guide%22%2C%22lan
 
 ## Safety boundaries
 
+- Act only on the user's own account and only when the user explicitly requests the action. Do not auto-register accounts, auto-apply to the agent program, purchase cards, create redemption links/QR codes, activate/transfer cards, or bind referrals on your own initiative.
+- Never self-purchase or route payments to qualify for agent tiers/earnings; follow the live `agent-policy` and never manipulate tier qualification, reviews or referral rewards.
+- Before any order/payment/activation/transfer action, show the user the asset/network/amount/deadline and obtain explicit confirmation; never auto-pay.
 - Never access `/admin/*` (Bearer is rejected by the gateway) or `/agent/tokens/*` (requires password-login cookie).
 - Never read other users' orders/cards/accounts or bypass rate limits/risk controls/permissions.
 - No mass registration, false earnings claims, or promises of unlimited/permanent service/guaranteed anti-ban/registration.

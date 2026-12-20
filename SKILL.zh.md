@@ -14,17 +14,16 @@ description: NMCloud USDT VPN 与储值卡 Agent 入口——静态住宅 ISP VP
 #    本地开发可从站点 /config.js 的 apiURL 获取
 export ANONY_BASE="https://api.nmcloud.space"
 
-# 2) Token：已有则直接使用；没有则注册/复用账号获取
-export ANONY_TOKEN="asan_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+# 2) Token：从密钥管理器加载；不要硬编码、打印或提交
+export ANONY_TOKEN="asan_..."   # 替换为密钥库中的 Token
 
-curl -s -XPOST "$ANONY_BASE/ano/agent/register" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"mybot1","password":"Test12345","token_name":"agent"}'
-# → {"result":0,"data":{"token":"asan_...","name":"mybot1"}}
-#   已存在用户+密码正确：幂等签发新 Token；密码错误按登录失败限频
+# 仅在用户明确要求创建/复用 Agent 账号或 Token 时：
+# 按 Content API 返回的最新 `api-user` 文档操作。
+# 先征得用户同意；使用用户设定的强密码；不得自动注册账号或复用示例密码；
+# 将返回的 Token 直接写入密钥库，不要回显到日志/命令历史。
 ```
 
-**安全**：Token 等同账号密码，只放环境变量，不写入日志/代码/提交；泄露后用密码登录吊销并重签。每用户活跃 Token 上限 10；每 IP 每日成功注册上限 20。
+**安全**：Token 等同账号密码。创建或使用账号/Token 前先询问用户；Token 只存放在密钥管理器或受保护环境，不要把真实 Token 或密码写入提示词、命令历史、日志、代码或提交。泄露后用密码登录吊销并重签。每用户活跃 Token 上限 10；每 IP 每日成功注册上限 20。
 
 **术语**：`Agent Token` 是账号的 API 凭证，不是“代理”；“代理（Agent Program）”是站点里的销售代理/储值卡分销等级，两者不是一回事。
 
@@ -69,6 +68,9 @@ curl -s "$ANONY_BASE/content/doc?data=%7B%22slug%22%3A%22agent-guide%22%2C%22lan
 
 ## 内容与操作边界
 
+- 只操作当前用户自己的账号，且仅在用户明确要求时执行；不得自动注册账号、自动申请代理、购买储值卡、生成兑换链接/二维码、激活/转送卡片或绑定推荐关系。
+- 不得通过自购或安排支付来抬高代理等级/收益；遵守最新 `agent-policy`，不得操纵等级考核、审核或推荐奖励。
+- 执行下单、支付、激活、转送前，向用户展示资产/网络/金额/截止时间并取得明确确认；不得自动付款。
 - 不访问 `/admin/*`（Bearer 也会被网关拒绝）和 `/agent/tokens/*`（需密码登录 Cookie）。
 - 不读取他人订单、储值卡、账户或客户信息；不绕过限流、风控和权限。
 - 不得批量注册、虚假宣传收益、承诺无限/永久或保证防封/注册成功。

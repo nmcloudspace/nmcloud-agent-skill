@@ -84,7 +84,12 @@ The `assets/` directory contains the confirmed NMCloud v4 mark (`nmcloud-mark-v4
 ## Links
 
 - Website: <https://nmcloud.space/>
+- VPN-focused alias Skill: <https://github.com/nmcloudspace/nmcloud-vpn-skill>
 - Public agent overview: <https://nmcloud.space/agent-overview/>
 - Agent policy: <https://nmcloud.space/help#agent-policy>
 - Public docs for LLMs: <https://nmcloud.space/llms.txt>
 - Full public docs: <https://nmcloud.space/llms-full.txt>
+
+## License
+
+MIT for the SKILL and documentation; NMCloud name and brand assets in `assets/` are trademarks of NMCloud and excluded from the MIT grant. See [`LICENSE`](./LICENSE).

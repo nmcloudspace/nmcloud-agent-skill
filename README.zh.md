@@ -78,7 +78,12 @@ SKILL 不把会变化的手册/政策写死，而是要求 Agent 先通过 Conte
 ## 链接
 
 - 官网：<https://nmcloud.space/>
+- VPN 关键词别名 Skill：<https://github.com/nmcloudspace/nmcloud-vpn-skill>
 - 代理/产品概览：<https://nmcloud.space/agent-overview/>
 - 代理政策：<https://nmcloud.space/help#agent-policy>
 - LLM 公开文档索引：<https://nmcloud.space/llms.txt>
 - 完整公开文档：<https://nmcloud.space/llms-full.txt>
+
+## 许可
+
+SKILL 与文档采用 MIT 许可；NMCloud 名称及 `assets/` 下品牌素材为 NMCloud 商标，不包含在 MIT 授权内。详见 [`LICENSE`](./LICENSE)。

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "VPN & USDT Payments",
+      "description": "Static residential ISP VPN exits in US/JP/SG/DE, USDT (ERC20) ordering, prepaid cards, VPN subscriptions and agent-program operations.",
+      "skills": ["nmcloud"]
+    }
+  ]
+}

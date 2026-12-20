@@ -1,0 +1,816 @@
+# NMCloud Public Documentation
+
+> Canonical site: https://nmcloud.space/
+> Content version: 2026-12-19-15bbb068e179d20c
+
+# User Guide / 用户操作手册
+
+# User Guide
+
+> Everything from claiming a prepaid card to buying a VPN plan and importing a client.
+
+## Get started in 3 minutes
+
+Understand the full flow first, then follow these steps.
+
+1. **Create an account and sign in** — Usernames are 1–16 characters and passwords are at least 6 characters; passkeys are also supported.
+2. **Choose how to buy** — From an agent: open the redemption link → sign in to claim → wait for the agent to activate after payment. Or buy a prepaid card yourself, or buy a VPN plan directly with USDT.
+3. **Buy a VPN plan** — On Home, choose monthly, quarterly or yearly; pay with card balance or USDT.
+4. **Copy the subscription and import a client** — After payment, open VPN Service, copy the subscription URL and import it into Clash, v2rayN, Shadowrocket or another client.
+
+~~~
+Sign up / Sign in
+→ Claim an agent prepaid card / buy a card / buy a VPN plan directly
+→ Review or activate the card on Balance
+→ Buy a VPN plan on Home (card balance or USDT)
+→ Copy the subscription URL on VPN Service
+→ Import into a client and connect
+~~~
+
+## Claim a prepaid card from an agent
+
+The redemption link or QR code from an agent is a one-to-one claim token: valid for 7 days and usable once. Customers must sign in to claim. Treat it like a card code and never forward it.
+
+1. **Open the link or scan the QR code** — Sign in to your NMCloud account; if you do not have one, register and sign in first.
+2. **Claim the card** — After the claim succeeds, open Balance → My Cards.
+3. **Check the card** — Confirm the card ID and balance. The card should be Unactivated at this point.
+4. **Complete payment as agreed** — Pay the agent as you agreed. After confirming payment, the agent activates the card in the system.
+5. **Wait for the agent to activate** — Only the card buyer (the agent) can activate it; you do not need to (and cannot) click Activate yourself. Once activated, the card becomes Active and your balance updates.
+6. **Buy VPN with the balance** — Return to Home, choose a VPN plan and select Prepaid Card balance as the payment method.
+7. **Get the subscription and connect** — Open VPN Service, copy the subscription URL, import it into your client and connect.
+
+> Unactivated cards cannot be spent. Do not delete the link or forward it before the agent activates the card after payment.
+
+## Prepaid card management and rules
+
+The page shows buttons according to card ownership and status. If a button is missing, your account does not meet the condition for that action.
+
+1. **Buy a card yourself** — Home → Prepaid Card Plans → pay → Balance → My Cards → Activate. Because you are the buyer, you can activate it directly.
+2. **Transfer** — Only unactivated cards where the holder is also the buyer can be transferred to another username. Ownership changes to the recipient, but the buyer remains the same and must activate it.
+3. **Return** — If the current holder is not the buyer and the card is unactivated, click Return on My Cards to send it back to the original buyer.
+4. **Referral reward cards** — Issued and activated automatically by the system 7 days after qualifying. They cannot be manually activated, transferred or returned.
+
+| Status | Who can operate | Available actions | Notes |
+| --- | --- | --- | --- |
+| Unactivated (held by agent) | Buyer (agent) | Create redemption link/QR; activate after payment | After card purchase and before delivery |
+| Unactivated (claimed by customer) | Buyer (agent); current holder | Agent activates; holder can return | Customer sees card ID and balance but cannot spend |
+| Active | Current holder | Pay for VPN plans | Cannot be transferred or returned |
+| Used up | Current holder | — | Balance is 0 |
+
+- Balances of activated cards are combined into Card Balance and can be used together when buying VPN on Home.
+- Card balances are for on-site consumption only and cannot be withdrawn. Refund and return rules follow the page and Help Center policy.
+- Agent discounts apply to prepaid card purchases only; VPN plans are purchased at list price.
+
+## Buying VPN and payment
+
+1. **Choose a plan** — Standard plans: monthly $19 / quarterly $52 / yearly $183; 230GB/month, reset every 30 days (unused traffic does not roll over); static residential ISP exits in US / JP / SG / DE. Available plans follow Home.
+2. **USDT (ERC20) payment** — The only external payment method. Transfer within 30 minutes using the exact amount shown in the dialog; ERC20 only—never use TRC20 or other networks. Provisioning is automatic, usually within 1–2 minutes after confirmation.
+3. **Card balance payment** — Activated card balances are combined into Card Balance. Select Prepaid Card balance when buying VPN. If the balance is insufficient the option may be unavailable—activate more cards or use USDT.
+4. **Payment not credited or timed out** — After timeout, click Restart payment in the dialog. If you transferred but it was not credited, keep the transaction hash (TXID) and contact support via Messages → Contact Support with the order ID and TXID.
+
+## VPN daily use
+
+1. **Get the subscription** — After buying and paying for a VPN plan, open VPN Service and copy the subscription URL.
+2. **Import into a client** — Add the subscription in a client that supports subscription URLs, such as Clash, v2rayN or Shadowrocket, update it, choose a region/node and connect. Menu names vary by client version.
+3. **Regions and traffic** — Static residential exits in US / JP / SG / DE; 230GB/month, reset every 30 days. Unused traffic does not roll over.
+4. **Renewal and security** — A reminder appears 7 days before expiry; renew on VPN Service. Never share your subscription URL, password or redemption link.
+
+> Cannot connect? Update the subscription in your client, check that it is not expired or out of traffic, and try another region. If the subscription is empty, copy the full URL again.
+
+## FAQ
+
+### Why can't I use the agent card right after claiming it?
+
+After claiming, the card is Unactivated. The agent activates it in the system after confirming payment; only then does the balance appear in Card Balance.
+
+### Can I click Activate myself?
+
+Only the card buyer (for example, the agent) can activate it. If you are not the buyer, no working Activate button is shown; ask the agent to activate after confirming payment.
+
+### The claim link expired or no longer works—what should I do?
+
+Ask the agent to create a new redemption link or QR code. If the card was already claimed into your account, use the card in Balance directly. If it says someone else claimed it, contact the agent and platform support promptly.
+
+### It says Unactivated but I already paid—what now?
+
+Send the card ID to the agent and remind them to activate it on Balance after receiving payment; refresh the page after activation.
+
+### Can card balances be combined?
+
+Activated card balances are combined into Card Balance and can be used together when buying VPN on Home.
+
+### Can cards be transferred or returned?
+
+Unactivated cards that meet the conditions can be transferred/returned using the page buttons; activated cards cannot. Referral reward cards cannot be manually transferred or returned.
+
+### Can card balances be withdrawn or refunded?
+
+Card balances are for on-site consumption only and cannot be withdrawn. Refund and return rules follow Help Center policy and the page.
+
+### Forgot password or session expired?
+
+Sign in again on the login page. If the page says the session expired, sign in again and continue.
+
+### How do I contact support?
+
+After signing in, open Messages → Contact Support and provide your username, order ID or card ID.
+
+
+---
+
+# 用户操作手册
+
+> 从领取储值卡到购买 VPN、导入客户端的完整步骤。
+
+## 三分钟看懂怎么用
+
+先了解完整流程，再按下面步骤操作。
+
+1. **注册并登录账号** — 用户名 1–16 个字符，密码至少 6 位；也可以使用通行密钥（Passkey）登录。
+2. **选择购买方式** — 从代理处领卡：打开兑换链接 → 登录领取 → 等代理确认收款后激活；也可以自己购买储值卡，或直接使用 USDT 购买 VPN。
+3. **购买 VPN 套餐** — 在首页选择月付/季付/年付，支付方式选择储值卡余额或 USDT。
+4. **复制订阅并导入客户端** — 支付成功后进入「VPN 服务」复制订阅地址，导入 Clash、v2rayN、Shadowrocket 等客户端。
+
+~~~
+注册/登录
+→ 领取代理储值卡 / 自己买卡 / 直接买 VPN
+→ 储值管理查看或激活储值卡
+→ 首页购买 VPN（选择储值卡余额或 USDT）
+→ VPN 服务复制订阅地址
+→ 导入客户端并连接
+~~~
+
+## 从代理处领取储值卡
+
+代理发给你的兑换链接或二维码是一对一领取凭证：7 天内有效、一次性使用，客户必须登录后领取。链接等同卡密，请不要转发给其他人。
+
+1. **打开领取链接或扫描二维码** — 登录 NMCloud 账号；没有账号先在当前页面注册并登录。
+2. **领取储值卡** — 页面提示领取成功后，进入「储值管理」→「我的储值卡」。
+3. **确认卡片信息** — 找到新领取的储值卡，确认卡号和余额，此时状态应为「未激活」。
+4. **按约定完成付款** — 按你和代理的约定完成付款；代理确认收款后，会在系统内为你激活这张卡。
+5. **等待代理激活** — 只有这张卡的购买人（代理）可以激活，你不需要也不能自行点击激活。激活后卡片变为「已激活」，储值余额会更新。
+6. **用余额购买 VPN** — 回到首页选择 VPN 套餐，支付方式选择「储值卡余额」，确认购买。
+7. **获取订阅并使用** — 进入「VPN 服务」复制订阅地址，导入客户端后连接使用。
+
+> 未激活的储值卡不能消费；在代理确认收款并激活前，请勿删除链接或转发给他人。
+
+## 储值卡管理与操作规则
+
+页面会按卡片归属和状态显示可操作按钮；如果没有看到按钮，说明当前账号不满足操作条件。
+
+1. **自己购买储值卡** — 首页「储值卡套餐」→ 支付 → 「储值管理」→「我的储值卡」→ 点击「激活」。因为你是购买人，可以直接激活。
+2. **转送** — 仅未激活、当前持有人与购买人一致的卡可以转送给其他用户名；转送后卡片归属对方，但购买人不变，仍需购买人激活。
+3. **退回** — 当前持有人不是购买人且卡未激活时，可在「我的储值卡」点击「退回」，卡片退回给原购买人。
+4. **推荐奖励卡** — 满足条件后 7 天由系统自动发放并激活，不支持手动激活、转送或退回。
+
+| 状态 | 谁能操作 | 可用操作 | 说明 |
+| --- | --- | --- | --- |
+| 未激活（代理持有） | 购买人（代理） | 生成兑换链接/二维码；确认收款后激活 | 代理买卡后、交付客户前 |
+| 未激活（客户已领取） | 购买人（代理）；当前持有人 | 代理激活；持有人可退回 | 客户可见卡号和余额，但不能支付 |
+| 已激活 | 当前持有人 | 用于购买 VPN 套餐 | 不支持转送/退回 |
+| 已用完 | 当前持有人 | — | 余额为 0 |
+
+- 已激活的储值卡余额会合并计入「储值余额」，可在首页购买 VPN 时统一抵扣。
+- 储值卡余额仅用于站内消费，不支持提现；退款与退回规则以页面和帮助中心政策为准。
+- 代理折扣只作用于储值卡购买，不影响 VPN 套餐按牌价购买。
+
+## 购买 VPN 与支付
+
+1. **选择套餐** — 标准版：月付 $19 / 季付 $52 / 年付 $183；230GB/月，每 30 天重置（未用不结转）；静态住宅 ISP 多国出口 US / JP / SG / DE。具体可售套餐以首页为准。
+2. **USDT（ERC20）支付** — 唯一对外链上支付方式。请在 30 分钟内按弹窗显示的金额转账；只使用 ERC20，不要使用 TRC20 等其他网络；支付确认后通常 1–2 分钟自动开通。
+3. **储值卡余额支付** — 已激活的储值卡余额合并计入「储值余额」；购买 VPN 时支付方式选择「储值卡余额」。余额不足时页面可能无法选择该方式，请激活更多储值卡或改用 USDT。
+4. **支付未到账或超时** — 超时后可在支付弹窗点击「重新发起支付」；已转账但未到账，请保留交易哈希（TXID），通过「消息中心 → 联系客服」提交订单号和交易哈希。
+
+## VPN 日常使用
+
+1. **获取订阅** — 购买 VPN 套餐并支付成功后，进入「VPN 服务」复制订阅地址。
+2. **导入客户端** — 在 Clash、v2rayN、Shadowrocket 等支持订阅链接的客户端中添加订阅，更新订阅后选择节点/地区并连接。具体菜单名称以客户端版本为准。
+3. **地区与流量** — 支持 US / JP / SG / DE 静态住宅出口；230GB/月，每 30 天重置，周期内未用完的流量不结转。
+4. **续费与安全** — 到期前 7 天页面会显示临期提醒；在「VPN 服务」对应订阅点击「续费」。不要分享订阅地址、账号密码或兑换链接。
+
+> 无法连接时：先更新客户端订阅，确认订阅未过期、流量未用完，并尝试切换地区节点；订阅为空时重新复制完整订阅地址。
+
+## 常见问题
+
+### 领取代理储值卡后为什么不能直接用？
+
+领取后卡片是「未激活」状态。需要代理确认收到付款后在系统内激活，激活后余额才会进入「储值余额」。
+
+### 我可以自己点激活吗？
+
+只有这张卡的购买人（例如代理）可以激活。你不满足购买人条件时不会看到可操作的激活按钮；请联系代理确认收款后激活。
+
+### 领取链接过期或已经失效怎么办？
+
+联系代理重新生成新的兑换链接或二维码。若卡已经领取到你的账号，直接使用「储值管理」中的卡片即可；若提示已被他人领取，请尽快联系代理和平台客服。
+
+### 卡片显示未激活，但我已经付款了怎么办？
+
+把卡号发给代理，提醒代理在收到款后到「储值管理」中激活；激活后刷新页面查看余额。
+
+### 储值卡余额可以叠加吗？
+
+已激活的储值卡余额会合并计入「储值余额」，可以在首页购买 VPN 时统一抵扣。
+
+### 储值卡可以转送或退回吗？
+
+未激活且符合条件的卡可以按页面按钮转送/退回；已激活的卡不能转送或退回。推荐奖励卡不支持手动转送/退回。
+
+### 储值卡可以提现或退款吗？
+
+储值卡余额仅用于站内消费，不支持提现；退款和退回规则以帮助中心政策和页面显示为准。
+
+### 忘记密码或登录失效怎么办？
+
+在登录页重新登录；如果页面提示会话失效，重新登录后再继续操作。
+
+### 如何联系客服？
+
+登录后进入「消息中心 → 联系客服」，提供用户名、订单号或卡号，方便快速定位问题。
+
+
+---
+
+# Help & FAQ / 帮助与常见问题
+
+# NMCloud Help & FAQ
+
+## Product and plans
+
+- NMCloud provides a static residential ISP VPN with US / JP / SG / DE exits.
+- Standard plans: monthly $19 / quarterly $52 / yearly $183; 230GB/month; reset every 30 days; unused traffic does not roll over.
+- External payment is USDT (ERC20) only; card balance and credit are internal account assets.
+- Available plans, prices and payment methods follow the Home product page and checkout.
+
+## USDT payment
+
+- ERC20 (Ethereum) only; never use TRC20 or other networks.
+- Each order gets an amount with a unique decimal; transfer the exact amount shown in the payment dialog within 30 minutes.
+- Overpayment, underpayment or late transfers may not be credited; network fees are paid by the payer.
+- The system provisions automatically after confirmation, usually within 1–2 minutes.
+- After timeout, restart payment. If you transferred but it is not credited, keep the transaction hash (TXID) and contact support.
+
+## Prepaid cards
+
+- Prepaid cards must be activated by the buyer before they can pay for plans.
+- Claiming an agent card: the customer signs in and opens the redemption link/QR code; after claiming, the card appears as Unactivated in the customer's account.
+- After confirming payment, the agent (buyer) activates the card on Balance; customers cannot activate it themselves.
+- Activated card balances are combined into Card Balance and can pay for VPN plans; insufficient balance blocks payment.
+- Activated cards cannot be transferred or returned; unactivated cards that meet the conditions can be transferred/returned to the buyer using page buttons.
+- Referral reward cards are issued and activated automatically by the system 7 days after qualifying; they cannot be manually activated, transferred or returned.
+- Card balances are for on-site consumption only and cannot be withdrawn; refund rules follow the page and agent policy.
+
+## VPN usage
+
+- After purchase, copy the subscription URL on VPN Service and import it into Clash, v2rayN, Shadowrocket or another supported client.
+- Static residential exits in US / JP / SG / DE; choose the region for your business.
+- 230GB/month, reset every 30 days; a reminder appears 7 days before expiry; renew on the VPN page.
+- Never share your subscription URL, password or redemption link.
+- Cannot connect? Update the subscription, check expiry/traffic, try another region, then contact support if needed.
+
+## Referral rewards
+
+- A friend signs up through your invite link and completes a first paid order of $19+; 7 days later a $5 card is issued and activated automatically.
+- Up to 5 cards per referrer per 30 days; refunds or risk flags cancel pending rewards.
+- Signing up through an invite link binds automatically. Registered users without a paid order can bind manually on the Invite page; it cannot be changed afterwards.
+
+## Account and login
+
+- Usernames are 1–16 characters and passwords at least 6 characters; password login and passkeys are supported.
+- If the session expires, sign in again. For password issues, follow the login page flow.
+- Redemption links are valid for 7 days, one-time use, and require sign-in; never forward them.
+
+## Agent program
+
+- Agents buy prepaid cards at tier discounts and resell them to customers; this is not commission or cashback, and there is no withdrawal.
+- Once cumulative external net deposit reaches the threshold shown in Agent Center, apply there; an admin reviews and activates the account.
+- New agents start at Junior: 70% discount, $350 inventory cap; tiers are reviewed monthly based on external net deposit.
+- The agent discount applies to prepaid cards only; customers buy VPN at list price with card balance after claiming.
+- Minimum advertised price (MAP): not below 80% of list price ($15.2 / $41.6 / $146.4).
+- See the agent policy document and the Help Center agent policy for full rules.
+
+## Contact support
+
+After signing in, open Messages → Contact Support and provide your username, order ID, card ID or TXID.
+
+
+---
+
+# NMCloud 帮助与常见问题
+
+## 产品与套餐
+
+- NMCloud 提供静态住宅 ISP VPN，支持 US / JP / SG / DE 多国住宅出口。
+- 标准版：月付 $19 / 季付 $52 / 年付 $183；230GB/月；每 30 天重置，未用完流量不结转。
+- 外部支付仅支持 USDT（ERC20）；储值卡余额、信用点属于账户内资产。
+- 实际可售套餐、价格和支付方式以首页商品页及下单页面为准。
+
+## USDT 支付
+
+- 仅支持 ERC20（以太坊）网络，不要使用 TRC20 等其他网络。
+- 系统为每笔订单分配带唯一分位的金额，请严格按支付弹窗显示的金额在 30 分钟内完成转账。
+- 多付、少付或超时可能导致不到账；网络手续费由付款方承担。
+- 支付确认后系统自动开通，通常 1–2 分钟内生效。
+- 超时后可重新发起支付；已转账但未到账，请保留交易哈希（TXID）并联系客服。
+
+## 储值卡
+
+- 储值卡是预付费卡，需要购买人激活后才能用于购买套餐。
+- 从代理处领取储值卡：客户登录后打开代理发来的兑换链接/二维码领取；领取后卡片在客户账户中显示为「未激活」。
+- 代理确认收款后，由代理（购买人）在「储值管理」中激活；客户不能自行激活。
+- 已激活储值卡余额合并计入「储值余额」，可用于购买 VPN 套餐；余额不足时不能完成支付。
+- 已激活卡不能转送或退回；未激活卡符合条件时可按页面按钮转送或退回给购买者。
+- 推荐奖励卡在满足条件后 7 天由系统自动发放并激活，不能手动激活、转送或退回。
+- 储值卡余额仅用于站内消费，不支持提现；具体退款规则以页面和代理政策为准。
+
+## VPN 使用
+
+- 购买成功后在「VPN 服务」复制订阅地址，导入 Clash、v2rayN、Shadowrocket 等客户端。
+- 支持 US / JP / SG / DE 静态住宅出口，按业务地区选择节点。
+- 230GB/月，每 30 天重置；到期前 7 天页面会显示临期提醒；在 VPN 页续费。
+- 不要分享订阅地址、账号密码或兑换链接。
+- 无法连接时：更新订阅、检查是否到期或流量用尽、尝试切换地区，仍有问题联系客服。
+
+## 邀请奖励
+
+- 好友通过你的专属邀请链接注册，并完成首笔 $19 以上订单；7 天后自动发放并激活一张 $5 储值卡。
+- 每位推荐人 30 天内最多获得 5 张；好友退款或风控命中会取消待生效奖励。
+- 通过邀请链接注册会自动绑定；已注册且尚未产生已支付订单的用户，可在「邀请」页手动输入邀请码，绑定后不可更改。
+
+## 账户与登录
+
+- 用户名 1–16 个字符，密码至少 6 位；支持用户名密码与通行密钥（Passkey）登录。
+- 页面提示会话失效时重新登录；忘记密码请在登录页按当前流程处理。
+- 兑换链接 7 天有效、一次性使用、必须登录后领取；不要转发给他人。
+
+## 代理合作
+
+- 代理是按等级折扣购买储值卡并转售给客户的合作角色；不是佣金返现，不支持提现。
+- 累计外部净入金达到代理中心显示的门槛后可提交申请，管理员审核后开通。
+- 初始为初级代理：70% 折扣、库存上限 $350；月度按外部净入金复核等级。
+- 代理折扣仅作用于储值卡；客户领取后按牌价用卡余额购买 VPN。
+- 最低零售价（MAP）不低于牌价 8 折（$15.2 / $41.6 / $146.4）。
+- 完整规则见代理政策文档及站点帮助中心代理政策。
+
+## 联系客服
+
+登录后进入「消息中心 → 联系客服」，提供用户名、订单号、卡号或交易哈希，便于快速定位问题。
+
+
+---
+
+# Agent Policy and Rules / 代理政策与规则
+
+# NMCloud Agent Policy and Rules
+
+## Role
+
+- Agents buy prepaid cards at tier discounts and resell them to customers.
+- This is not commission or cashback, and there is no withdrawal; income comes from the difference between the tier-discounted card cost and a compliant selling price.
+- Each account is independent; no one-person-agent requirement, cross-account merging or inventory pooling.
+- The discount applies to prepaid cards only; customers buy VPN plans at list price with card balance after claiming.
+
+## Application
+
+- Apply once cumulative external net deposit reaches the threshold shown in Agent Center.
+- The threshold defaults to the current monthly standard SKU price ($19); admins can change or reset it; both application and approval recheck the current setting.
+- No account-age, order-count, 90-day risk or trial-period requirement.
+- After admin approval, the account becomes a Junior Agent.
+
+## Tiers and discounts
+
+| Tier | Monthly net deposit | Nominal discount | Monthly card | Quarterly card | Yearly card | Per-agent inventory cap |
+|---|---:|---:|---:|---:|---:|---:|
+| Junior | $60–$119 | 70% | $13 | $36 | $128 | $350 |
+| Silver | $120–$179 | 65% | $12 | $33 | $118 | $700 |
+| Gold | $180–$239 | 60% | $11 | $31 | $109 | $1,050 |
+| Diamond | ≥ $240 | 55% | $10 | $28 | $100 | $1,368 |
+
+- Nominal discounts are rounded down to whole dollars; checkout/product page prevail.
+- For a $19 monthly card at list price, the card-price spread is $6/$7/$8/$9; at the minimum 80% MAP price of $15.2 it is $2.2/$3.2/$4.2/$5.2. Actual results depend on your selling price.
+
+## Monthly review
+
+- On T+3 each month (UTC+8), prior-month external net deposit is calculated by UTC+8 month.
+- The first review is the first full calendar month after admin approval.
+- Net deposit counts external USDT receipts; card balance, credit and internal transfers do not count.
+- Self-purchases count per policy; system statistics and policy prevail.
+- Reaching a higher tier upgrades you (including skipping tiers); below your current tier you are reset to the matching tier (including skipping down).
+- Junior agents below $60 lose agent status, with agent discount and inventory cap reset.
+- Review results are communicated via in-app messages and shown in Agent Center.
+
+## Inventory caps
+
+- Per-agent inventory cap: $350 / $700 / $1,050 / $1,368 (Junior / Silver / Gold / Diamond).
+- Based on the buyer's unconsumed face value/balance: unactivated face value plus remaining balance on activated cards.
+- Activation or transfer does not release inventory; only actual customer consumption does.
+- Orders are blocked above the cap; platform-wide inventory and monthly net-deposit caps follow operations settings and Agent Center.
+
+## Minimum advertised price (MAP)
+
+- Do not sell below 80% of list price: $15.2 / $41.6 / $146.4.
+- Customers buy VPN on-site at list price with card balance; agents must not misrepresent earnings or promise returns.
+
+## Refunds, withdrawal and compliance
+
+- Agent cards are non-refundable and non-withdrawable; balances are for consumption only.
+- USDT card purchases are non-refundable; credit-funded cards may be refunded only if unshipped or failed per rules.
+- No fraud, platform abuse or illegal content; no false earnings claims or promises of unlimited/permanent service, guaranteed anti-ban or guaranteed registration.
+- Offline payments between agents and customers are settled by the two parties; the platform does not collect or settle them. Unactivated cards cannot be spent; contact platform support to help mediate disputes.
+
+## Customer delivery flow
+
+1. Agent buys a prepaid card at the tier discount; the card is unactivated.
+2. Agent creates a one-time redemption link/QR code for an owned unactivated card in Agent Center (valid 7 days).
+3. Customer signs in and claims; ownership moves to the customer while the card remains unactivated.
+4. After confirming the customer's payment, the agent opens Balance → My Cards and activates the card.
+5. Customer gets spendable card balance and buys VPN on Home at list price with card balance.
+
+Agent Center and the Help Center agent policy prevail; if they differ, admin configuration and the policy page prevail.
+
+
+---
+
+# NMCloud 代理政策与规则
+
+## 角色定位
+
+- 代理是按等级折扣购买储值卡并转售给客户的合作角色。
+- 不是佣金返现，不支持提现；奖励来自按等级折扣买卡与合规成交价之间的差额。
+- 每个账号独立计算，不做一人一代理、跨账号合并或合并库存。
+- 折扣仅作用于储值卡；客户领取后按牌价使用卡余额购买 VPN。
+
+## 申请条件
+
+- 累计外部净入金达到代理中心显示的门槛即可申请。
+- 当前门槛默认跟随月付标准 SKU 价格（当前为 $19）；管理员可修改或恢复默认；申请与审批均按当前配置重新校验。
+- 无注册时长、订单数、90 天风控或试用期要求。
+- 管理员审核通过后成为初级代理。
+
+## 等级与折扣
+
+| 等级 | 月净入金 | 名义折扣 | 月卡实付 | 季卡实付 | 年卡实付 | 单代理库存上限 |
+|---|---:|---:|---:|---:|---:|---:|
+| 初级 | $60–$119 | 70% | $13 | $36 | $128 | $350 |
+| 银牌 | $120–$179 | 65% | $12 | $33 | $118 | $700 |
+| 金牌 | $180–$239 | 60% | $11 | $31 | $109 | $1,050 |
+| 钻石 | ≥ $240 | 55% | $10 | $28 | $100 | $1,368 |
+
+- 名义折扣按整美元向下截整，实际实付以商品页和结算页为准。
+- 按 $19 月卡牌价测算，单张月卡价差为 $6/$7/$8/$9；按最低 8 折 $15.2 成交，价差为 $2.2/$3.2/$4.2/$5.2；实际收益以成交价为准。
+
+## 月度考核
+
+- 每月 T+3（UTC+8）统计上月外部净入金，按 UTC+8 归属月份。
+- 首次考核为管理员批准后的第一个完整自然月。
+- 净入金按外部 USDT 实收统计；储值卡余额、信用点、内部划转不计入。
+- 自购按政策计入净入金，具体以系统统计和政策为准。
+- 达到更高档可升级（可跳级）；低于当前档按实际净入金重新定档（可能跳降）。
+- 初级低于 $60 收回代理资格，并重置代理折扣和库存上限。
+- 复核结果以站内信通知及代理中心显示为准。
+
+## 库存上限
+
+- 单代理库存上限：$350 / $700 / $1,050 / $1,368（初级 / 银牌 / 金牌 / 钻石）。
+- 按购买人名下未消耗面值/余额统计：未激活卡面值 + 已激活卡剩余余额。
+- 激活或转卡不释放库存上限，只有客户实际消费才释放。
+- 超过上限时无法继续下单；全平台库存额度与月净入金额度以运维配置和代理中心为准。
+
+## 最低零售价（MAP）
+
+- 不得低于牌价 8 折：$15.2 / $41.6 / $146.4。
+- 客户在站内按牌价用卡余额购买 VPN；代理不得虚假宣传或承诺收益。
+
+## 退款、提现与合规
+
+- 代理卡不退款、不提现；余额仅用于消费。
+- USDT 卡不退款；信用点卡仅未发货或发货失败可按规则退款。
+- 禁止欺诈、平台滥用、违法内容；不得虚假宣传收益，不得承诺无限/永久、保证防封或保证注册成功。
+- 代理与客户之间的线下款项由双方自行结算，平台不代收代付；未激活卡不可消费，交易纠纷可联系平台客服协助协商。
+
+## 客户交付流程
+
+1. 代理按等级折扣购买储值卡，卡处于未激活状态。
+2. 代理在代理中心为所属未激活卡生成一次性兑换链接/二维码（7 天有效）。
+3. 客户登录后领取，卡片转入客户名下但仍未激活。
+4. 代理确认客户付款到账后，在「储值管理 → 我的储值卡」点击激活。
+5. 客户获得可用的储值余额，在首页按牌价购买 VPN 并使用卡余额支付。
+
+以上政策以代理中心和帮助中心代理政策页显示为准；如有差异，以管理员配置和政策页为准。
+
+
+---
+
+# Agent Program and Product Overview / 代理招募与产品概览
+
+# NMCloud Agent Program and Product Overview
+
+## What NMCloud is
+
+NMCloud provides a static residential ISP VPN:
+
+- Static residential exits in US / JP / SG / DE
+- 230GB/month, 30-day traffic cycle
+- High speed, static residential lines
+- Standard plans: monthly $19 / quarterly $52 / yearly $183
+- External payment: USDT (ERC20) only
+
+Use cases: TikTok Shop, cross-border store groups, multi-account operations, ad verification, AI agents, and overseas account registration/daily use for TikTok, Claude and similar services.
+
+## What agents get
+
+- **Lower card cost**: tier-based prepaid card discounts—Junior 70%, Silver 65%, Gold 60%, Diamond 55%; monthly card cost $13 / $12 / $11 / $10.
+- **Clear card-price spread**: based on a $19 monthly card list price, $6–$9 per card; minimum advertised price is 80% of list ($15.2 / $41.6 / $146.4).
+- **Monthly tier upgrades**: monthly net deposit $60 / $120 / $180 / $240; higher tiers get lower card costs and volume discounts.
+- **Delivery tools**: Agent Center dashboard, inventory cap, one-time redemption links/QR codes (valid 7 days).
+
+## Tiers and monthly card cost
+
+| Tier | Monthly net deposit | Discount | Monthly card | Quarterly card | Yearly card | Per-agent cap |
+|---|---:|---:|---:|---:|---:|---:|
+| Junior | $60–$119 | 70% | $13 | $36 | $128 | $350 |
+| Silver | $120–$179 | 65% | $12 | $33 | $118 | $700 |
+| Gold | $180–$239 | 60% | $11 | $31 | $109 | $1,050 |
+| Diamond | ≥ $240 | 55% | $10 | $28 | $100 | $1,368 |
+
+## How to apply
+
+1. Sign in to NMCloud.
+2. Reach the cumulative external net-deposit threshold shown in Agent Center (default $19; Agent Center prevails).
+3. Apply in Agent Center with contact, acquisition channel, expected monthly card purchase and agent experience (optional).
+4. Wait for admin review; after approval you become a Junior Agent (70% discount, $350 inventory cap).
+5. The first full calendar month after approval is the first review month.
+
+## Customer delivery flow
+
+1. Agent buys a prepaid card at the tier discount; the card is unactivated.
+2. Agent creates a one-time redemption link/QR code for an owned unactivated card in Agent Center (valid 7 days).
+3. Send it to the customer; the customer signs in and claims. The card shows as Unactivated in the customer's account.
+4. After confirming payment, the agent opens Balance → My Cards and activates the card.
+5. Customer uses the card balance at list price to buy VPN.
+
+## Rule summary
+
+- Discounts apply to prepaid cards only; customers buy VPN at list price with card balance after claiming.
+- No commission and no withdrawal; agent cards are non-refundable and non-withdrawable.
+- Minimum advertised price (MAP): not below 80% of list price.
+- Monthly net deposit counts external USDT receipts; card balance, credit and internal transfers do not count.
+- Full policy: see the agent policy document and Help Center.
+
+
+---
+
+# NMCloud 代理招募与产品概览
+
+## NMCloud 是什么
+
+NMCloud 提供静态住宅 ISP VPN：
+
+- 多国静态住宅出口：US / JP / SG / DE
+- 230GB/月，30 天流量周期
+- 高速、静态住宅线路
+- 标准版：月付 $19 / 季付 $52 / 年付 $183
+- 对外支付：仅 USDT（ERC20）
+
+适用场景：TikTok Shop、跨境店群、多账号运营、广告验证、AI Agent，以及 TikTok / Claude 等海外账号注册与日常使用场景。
+
+## 代理能得到什么
+
+- **拿货成本更低**：按等级享受储值卡折扣，初级 70%、银牌 65%、金牌 60%、钻石 55%；月卡实付 $13 / $12 / $11 / $10。
+- **价差空间清晰**：按 $19 月卡牌价测算，单卡价差 $6–$9；最低零售价不低于牌价 8 折（$15.2 / $41.6 / $146.4）。
+- **月度达标升级**：月净入金 $60 / $120 / $180 / $240；等级越高拿货越低，多销多折。
+- **交付工具齐全**：代理中心看板、库存管理、一次性兑换链接/二维码（7 天有效）。
+
+## 代理等级与月卡拿货价
+
+| 等级 | 月净入金 | 折扣 | 月卡实付 | 季卡实付 | 年卡实付 | 单代理库存上限 |
+|---|---:|---:|---:|---:|---:|---:|
+| 初级 | $60–$119 | 70% | $13 | $36 | $128 | $350 |
+| 银牌 | $120–$179 | 65% | $12 | $33 | $118 | $700 |
+| 金牌 | $180–$239 | 60% | $11 | $31 | $109 | $1,050 |
+| 钻石 | ≥ $240 | 55% | $10 | $28 | $100 | $1,368 |
+
+## 代理申请
+
+1. 登录 NMCloud 账号。
+2. 累计外部净入金达到代理中心显示的门槛（当前默认 $19，以代理中心显示为准）。
+3. 在代理中心提交申请：联系方式、获客渠道、预计月采购金额、代理经验（可选）。
+4. 等待管理员审核；通过后成为初级代理（70% 折扣，库存上限 $350）。
+5. 审核通过后的第一个完整自然月为首次考核月。
+
+## 客户交付流程
+
+1. 代理按等级折扣购买储值卡，卡片处于未激活状态。
+2. 在代理中心为未激活卡生成一次性兑换链接/二维码（7 天有效）。
+3. 发给客户，客户登录后领取；领卡后卡片在客户账户中显示为未激活。
+4. 代理确认收款后，在「储值管理 → 我的储值卡」点击激活。
+5. 客户使用储值余额按牌价购买 VPN。
+
+## 规则摘要
+
+- 折扣仅作用于储值卡，客户购买 VPN 按牌价使用卡余额支付。
+- 代理不返佣、不提现；代理卡不退款、不提现。
+- 最低零售价（MAP）不低于牌价 8 折。
+- 月度净入金按外部 USDT 实收统计；卡余额、信用点和内部划转不计入。
+- 完整政策见站点代理政策文档与帮助中心。
+
+
+---
+
+# User API Guide / 用户 API 操作手册
+
+# NMCloud User API Guide
+
+This guide is for agents operating user accounts, products, orders, payment, prepaid cards, VPN subscriptions and referral rewards. All endpoints use the same backend and permission rules as the site.
+
+## 1. Base URL and authentication
+
+- API base: the site API URL; production is `https://api.nmcloud.space`; local dev can read `apiURL` from `config.js`.
+- Authenticated endpoints require `Authorization: Bearer <ANONY_TOKEN>`.
+- Without a token: call anonymous `POST /ano/agent/register` (JSON body: `name`, `password`, optional `token_name`) to create an account and receive a one-time plaintext `token`.
+- For an existing user with the correct password, `/ano/agent/register` idempotently issues a new token; wrong passwords count as login failures. A token is equivalent to the account password; store it only in environment variables.
+- Tokens cannot call `/admin/*` or `/agent/tokens/*`; token management requires a password-login cookie.
+- Requests: reads support `GET + ?data=<URL-encoded JSON>` and also `POST + JSON body` (except password routes); responses use `{result, data}` where `result=0` means success.
+- Prices are millidollars (1 USD = 1000); USDT amounts are micro-dollar strings (1 USD = 1,000,000).
+
+## 2. Public/site reads
+
+- `GET /ano/pricing?data={}`: public plan prices (anonymous).
+- `GET /ano/site/config?data={}`: site name and public config (anonymous).
+- `GET /ano/healthz?data={}`: health check (anonymous).
+- Public content catalog: `GET /ano/content/catalog?data={}`.
+- Public content document: `GET /ano/content/doc?data={"slug":"user-guide","lang":"en"}`.
+- Authenticated content: `GET /content/catalog`, `GET /content/doc?data={"slug":"agent-guide","lang":"en"}` with Bearer token.
+
+## 3. Account information
+
+- `GET /home/data?data={}`: current user, role, visible products/payment config, etc.
+- `GET /prepaid/user?data={}`: card balance, credit, discount.
+- `GET /skus/list?data={}`: visible SKUs, prices and pay types; agent card prices reflect the agent's tier.
+- `GET /orders/list?data={"page":1,"page_size":20}`: user orders.
+- `GET /orders/get?data={"orderid":123}`: one order.
+- `GET /payments/log?data={"orderid":123}`: payment log.
+- `GET /vpn/list?data={}`: VPN subscriptions (`subscribe_link`, expiry, traffic, etc.).
+- `GET /referral/me?data={}`, `GET /referral/list?data={}`: invite code, referral relation and rewards.
+- `POST /referral/bind`: body `{"code":"INVITE_CODE"}`; only before the first paid order.
+
+## 4. Orders and USDT payment
+
+1. Call `GET /skus/list` for `skuid`, `price`, `pay_types` and `deliver_type`.
+2. `POST /orders/create` body example:
+   ```json
+   {"skuid":1,"pay_type":"PAYMENT_TYPE_USDT","pay_src":"PAYMENT_SRC_IDX","amount":1}
+   ```
+   Returns `order_id`.
+3. `GET /payments/usdt?data={"orderid":123}` returns `addr`, `value` (micro-USDT string), `user_deadline` (30-minute ms deadline).
+4. Transfer exactly `value` without conversion, ERC20 only, before `user_deadline`; no overpay/underpay/late transfer or other network.
+5. Poll `GET /orders/get?data={"orderid":123}` about every 5 seconds until `order.pay_completedtime > 0`.
+6. `GET /vpn/list?data={}` to obtain and deliver the subscription link.
+
+USDT payment is a user-funds action: require explicit user confirmation before execution; keep order IDs and transaction hashes for failed/late payments and contact support.
+
+## 5. Prepaid cards and balance
+
+- Buy card: card SKUs have `deliver_type=DELIVER_TYPE_CARD`; create an order and pay normally.
+- List cards: `GET /prepaid/cards?data={}` returns `id`, `owner`, `payer`, `actived_time`, `current_value`, `card_type`, etc.
+- Activate: `POST /prepaid/active`, body `{"cardid":123}`. Only the buyer (`payer`) can activate an unactivated normal card; after activation `current_value` can pay for plans.
+- Transfer: `POST /prepaid/send`, body `{"cardid":123,"recipient":"username"}`. Only an unactivated normal card held by the caller can be sent; if the holder is not the buyer, it can only be returned to the buyer.
+- Pay VPN: create a VPN order with `pay_type=PAYMENT_TYPE_CARD`; sufficient balance is deducted and fulfilled automatically.
+- Refund/withdrawal: card balances are on-site consumption only; no withdrawal; agent cards are non-refundable; see policy.
+- Referral reward cards are auto-issued and auto-activated after 7 days; they cannot be manually activated, transferred or returned.
+
+## 6. Renewal and referral
+
+- VPN renewal: create an order with the renewal SKU, `deliver_id` (VPN subscription ID), `pay_src=PAYMENT_SRC_RENEWAL`, `amount=1`.
+- Referral: `GET /referral/me` returns invite code; friend's first paid order of $19+ yields a $5 card to the referrer 7 days later.
+
+## 7. Token management
+
+Requires password-login cookie (Bearer cannot call):
+
+```text
+POST /auth/password_login  {"name":"...","password":"..."}  (save cookies)
+GET  /agent/tokens/list?data={}
+POST /agent/tokens/revoke  {"token_id":42}
+```
+
+If a token leaks, revoke it and issue a new one via `/ano/agent/register`; gateway cache may retain revocation for up to 60s.
+
+## 8. Errors
+
+| result | Meaning | Handling |
+|---|---|---|
+| 0 | Success | — |
+| 999 | Unauthenticated / invalid or revoked token | Check Authorization; sign in or issue a new token |
+| 9991 | Invalid params / rate limit / registration or token limit | Fix per message; revoke a token or use another account |
+| 9990 | Internal error | Retry later; contact support if persistent |
+| 404 | Unknown endpoint | Check path and method |
+
+## 9. Safety boundaries
+
+- Never access `/admin/*`, read other users' data, or bypass rate limits/risk controls/permissions.
+- Keep tokens, passwords and wallet private keys in env vars only; never log or commit them.
+- Require user confirmation for payments, orders, activations and transfers; act only within user authorization.
+- Product, price and policy details follow site pages, `/ano/pricing`, `/content` docs and Help Center.
+
+
+---
+
+# NMCloud 用户 API 操作手册
+
+本文面向 Agent，说明用户账号、商品、订单、支付、储值卡、VPN 和邀请奖励的 API 操作。所有接口共用站点后端和权限规则，不会绕过站点校验。
+
+## 1. 基础地址与认证
+
+- API Base：当前站点 API 地址；线上为 `https://api.nmcloud.space`，本地开发可从 `config.js` 的 `apiURL` 获取。
+- 认证：需登录接口带 `Authorization: Bearer <ANONY_TOKEN>`。
+- 没有 Token：调用匿名接口 `POST /ano/agent/register`（JSON body：`name`、`password`、可选 `token_name`）注册或复用已有账号，并获取一次性明文 `token`。
+- 已有账号且密码正确时，`/ano/agent/register` 会幂等签发新 Token；密码错误按登录失败限频。Token 等同于账号密码，只放环境变量。
+- Token 不能访问 `/admin/*` 和 `/agent/tokens/*`；Token 管理需密码登录 Cookie。
+- 请求格式：读接口默认 `GET + ?data=<URL-encoded JSON>`，同时支持 `POST + JSON body`（密码路由除外）；响应统一 `{result, data}`，`result=0` 成功。
+- 价格单位：API 内部金额为毫美元（1 USD = 1000）；USDT 支付金额为微美元字符串（1 USD = 1,000,000）。
+
+## 2. 读取公开/站点信息
+
+- `GET /ano/pricing?data={}`：公开套餐价格（匿名）。
+- `GET /ano/site/config?data={}`：站点名称等公开配置（匿名）。
+- `GET /ano/healthz?data={}`：健康检查（匿名）。
+- 公开内容目录：`GET /ano/content/catalog?data={}`。
+- 公开内容文档：`GET /ano/content/doc?data={"slug":"user-guide","lang":"zh"}`。
+- 需要登录的内容：`GET /content/catalog`、`GET /content/doc?data={"slug":"agent-guide","lang":"zh"}`，带 Bearer Token。
+
+## 3. 用户账户信息
+
+- `GET /home/data?data={}`：当前用户信息、角色、可见商品/支付配置等。
+- `GET /prepaid/user?data={}`：储值余额、信用点、折扣等。
+- `GET /skus/list?data={}`：当前账号可见 SKU、价格和可用支付方式；代理账号的储值卡价格会按等级生效。
+- `GET /orders/list?data={"page":1,"page_size":20}`：用户订单列表。
+- `GET /orders/get?data={"orderid":123}`：单笔订单详情。
+- `GET /payments/log?data={"orderid":123}`：订单支付日志。
+- `GET /vpn/list?data={}`：VPN 订阅列表（含 `subscribe_link`、到期时间、流量等）。
+- `GET /referral/me?data={}`、`GET /referral/list?data={}`：邀请码、推荐关系和奖励列表。
+- `POST /referral/bind`：绑定推荐人，body `{"code":"邀请码"}`；仅首笔已支付订单前可绑定。
+
+## 4. 下单与 USDT 支付
+
+1. 先调用 `GET /skus/list` 获取 `skuid`、`price`、`pay_types` 和 `deliver_type`。
+2. `POST /orders/create`，body 示例：
+   ```json
+   {"skuid":1,"pay_type":"PAYMENT_TYPE_USDT","pay_src":"PAYMENT_SRC_IDX","amount":1}
+   ```
+   返回 `order_id`。
+3. `GET /payments/usdt?data={"orderid":123}` 获取 `addr`、`value`（微美元字符串）、`user_deadline`（30 分钟毫秒截止）。
+4. 严格按 `value` 原样转账（不要换算），只使用 ERC20 网络，在 `user_deadline` 前完成；不要多付、少付、迟到或使用其他网络。
+5. 建议每 5 秒轮询 `GET /orders/get?data={"orderid":123}`，直到 `order.pay_completedtime > 0`。
+6. `GET /vpn/list?data={}` 获取订阅地址并交付给用户。
+
+注意：USDT 支付是用户资金操作，执行前必须获得用户明确确认；不要自行发起转账或向用户承诺到账时间以外的结果；迟到款/异常支付需保留订单号与交易哈希并联系客服。
+
+## 5. 储值卡与账户余额
+
+- 买卡：`/skus/list` 中 `deliver_type=DELIVER_TYPE_CARD` 的 SKU，按普通下单流程创建订单并支付。
+- 查卡：`GET /prepaid/cards?data={}`，返回 `id`、`owner`、`payer`、`actived_time`、`current_value`、`card_type` 等。
+- 激活：`POST /prepaid/active`，body `{"cardid":123}`。**只有购买人（payer）可以激活未激活的普通卡**；激活后 `current_value` 可用于支付。
+- 转送：`POST /prepaid/send`，body `{"cardid":123,"recipient":"username"}`。只有当前持有人且未激活的普通卡可转出；若持有人不是购买人，只能转回给购买人。
+- 支付 VPN：创建套餐订单时 `pay_type` 选 `PAYMENT_TYPE_CARD`；余额充足时下单后自动扣款发货。
+- 退款/提现：储值卡余额仅站内消费，不支持提现；代理卡不退款；具体规则见代理政策。
+- 推荐奖励卡：系统 7 天后自动发放并激活，不能手动激活、转送或退回。
+
+## 6. 续费与邀请
+
+- VPN 续费：在 `/orders/create` 中使用续费 SKU，并传 `deliver_id`（VPN 订阅 ID）、`pay_src=PAYMENT_SRC_RENEWAL`、`amount=1`。
+- 邀请：`GET /referral/me` 获取邀请码；好友首笔 $19+ 订单支付 7 天后推荐人获得 $5 储值卡；详情见公开帮助文档。
+
+## 7. Token 管理
+
+需用账号密码登录 Cookie 后操作（Bearer 不能调用）：
+
+```text
+POST /auth/password_login  {"name":"...","password":"..."}  （保存 Cookie）
+GET  /agent/tokens/list?data={}
+POST /agent/tokens/revoke  {"token_id":42}
+```
+
+Token 泄露时先吊销旧 Token，再通过 `/ano/agent/register` 重新签发；吊销/封禁网关缓存最多 60 秒残留。
+
+## 8. 错误处理
+
+| result | 含义 | 处理 |
+|---|---|---|
+| 0 | 成功 | — |
+| 999 | 未认证、Token 无效或已吊销 | 检查 Authorization；重新登录或重新签发 Token |
+| 9991 | 参数错误、限频、注册超限、Token 达上限 | 按错误信息修正；Token 达上限先吊销或换账号 |
+| 9990 | 服务内部错误 | 稍后重试；持续失败联系客服 |
+| 404 | 接口不存在 | 检查路径和方法 |
+
+USDT 支付常见异常：无可用收款地址、订单超时、金额/网络不符；保留 `order_id`、交易哈希并联系站内客服处理。
+
+## 9. 安全与边界
+
+- 不得访问 `/admin/*`；不得读取其他用户数据；不得绕过站点限流、风控或权限校验。
+- Token、密码与钱包私钥只放环境变量，不写入日志/代码/提交。
+- 所有支付、下单、激活、转送操作需用户确认；Agent 只执行用户授权范围内操作。
+- 具体产品、价格、政策以站点页面、`/ano/pricing`、`/content` 文档和帮助中心为准。
+
+
+---

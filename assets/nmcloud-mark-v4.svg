@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">NMCloud mark v4</title>
+  <desc id="desc">NMCloud NM monogram with partial orbit arc and node on an indigo-to-cyan rounded square.</desc>
+  <defs>
+    <linearGradient id="nmc-mark-gradient" x1="40" y1="24" x2="472" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3730A3"/>
+      <stop offset="0.42" stop-color="#4F46E5"/>
+      <stop offset="0.74" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <radialGradient id="nmc-mark-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(392 404) rotate(-132) scale(290)">
+      <stop offset="0" stop-color="#67E8F9" stop-opacity="0.6"/>
+      <stop offset="0.55" stop-color="#22D3EE" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nmc-mark-shine" x1="66" y1="40" x2="370" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="140" fill="url(#nmc-mark-gradient)"/>
+  <rect width="512" height="512" rx="140" fill="url(#nmc-mark-glow)"/>
+  <rect x="3" y="3" width="506" height="506" rx="137" stroke="url(#nmc-mark-shine)" stroke-width="6"/>
+  <circle cx="256" cy="256" r="190" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="3" stroke-dasharray="380 814" transform="rotate(-58 256 256)"/>
+  <path d="M139 340V176L227 340V176L303 304L379 176V340" stroke="#F8FAFC" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="390" cy="122" r="32" fill="#22D3EE" fill-opacity="0.16"/>
+  <circle cx="390" cy="122" r="19" fill="#A5F3FC"/>
+</svg>

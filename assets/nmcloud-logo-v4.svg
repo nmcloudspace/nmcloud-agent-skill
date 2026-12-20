@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">NMCloud logo v4</title>
+  <desc id="desc">NMCloud — Cloud Services. Interlocking NM monogram with subtle orbit arc, node, glow and wordmark.</desc>
+  <defs>
+    <linearGradient id="nmc-mark-gradient" x1="12" y1="8" x2="148" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3730A3"/>
+      <stop offset="0.42" stop-color="#4F46E5"/>
+      <stop offset="0.74" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <radialGradient id="nmc-mark-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(122.5 126.25) rotate(-132) scale(90.625)">
+      <stop offset="0" stop-color="#67E8F9" stop-opacity="0.6"/>
+      <stop offset="0.55" stop-color="#22D3EE" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nmc-mark-shine" x1="20" y1="12" x2="116" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="nmc-word-gradient" x1="206" y1="60" x2="612" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(28 30)">
+    <rect width="160" height="160" rx="44" fill="url(#nmc-mark-gradient)"/>
+    <rect width="160" height="160" rx="44" fill="url(#nmc-mark-glow)"/>
+    <rect x="1" y="1" width="158" height="158" rx="43" stroke="url(#nmc-mark-shine)" stroke-width="2"/>
+    <g transform="scale(0.3125)">
+      <circle cx="256" cy="256" r="190" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="3" stroke-dasharray="380 814" transform="rotate(-58 256 256)"/>
+      <path d="M139 340V176L227 340V176L303 304L379 176V340" stroke="#F8FAFC" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="390" cy="122" r="32" fill="#22D3EE" fill-opacity="0.16"/>
+      <circle cx="390" cy="122" r="19" fill="#A5F3FC"/>
+    </g>
+  </g>
+
+  <text x="210" y="121" font-family="Inter, 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="86" font-weight="800" letter-spacing="-2" fill="url(#nmc-word-gradient)">NM<tspan font-weight="500" fill="#334155">Cloud</tspan></text>
+  <text x="214" y="162" font-family="Inter, 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="4.4" fill="#64748B">CLOUD SERVICES</text>
+</svg>

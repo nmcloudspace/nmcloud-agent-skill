@@ -1,0 +1,31 @@
+# NMCloud
+
+> NMCloud provides static residential ISP VPN exits in US / JP / SG / DE, 230GB/month, 30-day traffic cycle, USDT (ERC20) payment only.
+> Canonical site: https://nmcloud.space/
+
+## Public guides and policies
+
+- [用户操作手册](https://nmcloud.space/guide?role=user) / [User Guide](https://nmcloud.space/guide?role=user) — 从领取储值卡到购买 VPN、导入客户端的完整步骤。
+- [帮助与常见问题](https://nmcloud.space/help) / [Help & FAQ](https://nmcloud.space/help) — 支付、储值卡、VPN 使用、邀请奖励、账户和代理合作的常见问题。
+- [代理政策与规则](https://nmcloud.space/help#agent-policy) / [Agent Policy and Rules](https://nmcloud.space/help#agent-policy) — 代理申请、四档折扣、月度净入金考核、库存上限、MAP 与合规规则。
+- [代理招募与产品概览](https://nmcloud.space/zh/agent-overview/) / [Agent Program and Product Overview](https://nmcloud.space/agent-overview/) — NMCloud 产品是什么，以及代理可以获得的折扣、价差、等级和交付工具。
+- [用户 API 操作手册](https://nmcloud.space/help) / [User API Guide](https://nmcloud.space/help) — 通过 Agent Token 完成用户注册、查询、下单、USDT 支付、储值卡、VPN、邀请奖励等操作。
+
+## Static pages
+
+- [User guide (English)](https://nmcloud.space/guide/user/)
+- [User guide (中文)](https://nmcloud.space/zh/guide/user/)
+- [Agent overview (English)](https://nmcloud.space/agent-overview/)
+- [Agent overview (中文)](https://nmcloud.space/zh/agent-overview/)
+- [Help Center](https://nmcloud.space/help)
+- [Agent policy](https://nmcloud.space/help#agent-policy)
+
+## Markdown reference files
+
+- [User guide 中文](https://nmcloud.space/guide.md) / [English](https://nmcloud.space/guide.en.md)
+- [Agent policy 中文](https://nmcloud.space/agent-policy.md) / [English](https://nmcloud.space/agent-policy.en.md)
+- [Agent overview 中文](https://nmcloud.space/agent-overview.md) / [English](https://nmcloud.space/agent-overview.en.md)
+- [Help FAQ 中文](https://nmcloud.space/help-faq.md) / [English](https://nmcloud.space/help-faq.en.md)
+- [User API guide 中文](https://nmcloud.space/api-user.md) / [English](https://nmcloud.space/api-user.en.md)
+
+Full public documentation: https://nmcloud.space/llms-full.txt

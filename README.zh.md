@@ -79,6 +79,7 @@ SKILL 不把会变化的手册/政策写死，而是要求 Agent 先通过 Conte
 
 - 官网：<https://nmcloud.space/>
 - VPN 关键词别名 Skill：<https://github.com/nmcloudspace/nmcloud-vpn-skill>
+- 只读 MCP Server：<https://github.com/nmcloudspace/nmcloud-mcp>
 - 代理/产品概览：<https://nmcloud.space/agent-overview/>
 - 代理政策：<https://nmcloud.space/help#agent-policy>
 - LLM 公开文档索引：<https://nmcloud.space/llms.txt>

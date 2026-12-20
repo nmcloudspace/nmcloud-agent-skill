@@ -85,6 +85,7 @@ The `assets/` directory contains the confirmed NMCloud v4 mark (`nmcloud-mark-v4
 
 - Website: <https://nmcloud.space/>
 - VPN-focused alias Skill: <https://github.com/nmcloudspace/nmcloud-vpn-skill>
+- Read-only MCP server: <https://github.com/nmcloudspace/nmcloud-mcp>
 - Public agent overview: <https://nmcloud.space/agent-overview/>
 - Agent policy: <https://nmcloud.space/help#agent-policy>
 - Public docs for LLMs: <https://nmcloud.space/llms.txt>

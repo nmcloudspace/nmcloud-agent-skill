@@ -2,7 +2,7 @@
 
 Official agent-facing SKILL and public reference for integrating AI agents with NMCloud.
 
-NMCloud provides static residential ISP VPN exits in the US, Japan, Singapore and Germany, with 230 GB monthly traffic and USDT (ERC20) as the only external payment method. This repository gives agents one entry point to read site documentation through the Content API and, when authenticated, operate user accounts, orders, USDT payments, prepaid cards, VPN subscriptions and referral rewards through the site APIs.
+NMCloud provides static residential ISP VPN exits in the US, Japan, Singapore and Germany, with 230 GB monthly traffic and USDT (ERC20) as the only external payment method. It also offers a standalone `$1 3-Day Trial` package (3 days / 10GB total / US, JP, SG, DE / USDT ERC20 only), ordered only through `POST /trial/order`. This repository gives agents one entry point to read site documentation through the Content API and, when authenticated, operate user accounts, orders, USDT payments, prepaid cards, VPN subscriptions and referral rewards through the site APIs.
 
 > Canonical site: <https://nmcloud.space/>  
 > API base: <https://api.nmcloud.space>  
@@ -43,7 +43,7 @@ curl -sS "$ANONY_BASE/skus/list?data=%7B%7D" \
   -H "Authorization: Bearer $ANONY_TOKEN"
 ```
 
-Responses use `{"result":0,"data":...}` (`result=0` means success). Reads support `GET ?data=<URL-encoded JSON>` and `POST` with a JSON body; password routes use `POST` JSON. Prices are millidollars (1 USD = 1000); USDT payment amounts are micro-dollar strings (1 USD = 1,000,000).
+Responses use `{"result":0,"data":...}` (`result=0` means success). Reads support `GET ?data=<URL-encoded JSON>` and `POST` with a JSON body; password routes use `POST` JSON, and trial orders use `POST /trial/order` JSON only (check eligibility with `GET /trial/status`). Prices are millidollars (1 USD = 1000); USDT payment amounts are micro-dollar strings (1 USD = 1,000,000); slot payments use 0.001-step amounts and a unified 1-hour deadline.
 
 ## Using with an agent
 

@@ -2,7 +2,7 @@
 
 NMCloud 面向 AI Agent 的官方 SKILL 与公开接入资料。
 
-NMCloud 提供美国/日本/新加坡/德国静态住宅 ISP VPN 出口，每月 230GB 流量，对外仅支持 USDT（ERC20）支付。本仓库为 Agent 提供统一入口：通过 Content API 读取站点手册与政策，并在登录后通过站点 API 操作用户账号、订单、USDT 支付、储值卡、VPN 订阅与推荐奖励。
+NMCloud 提供美国/日本/新加坡/德国静态住宅 ISP VPN 出口，每月 230GB 流量，对外仅支持 USDT（ERC20）支付；另提供独立 `$1 三天体验包`（3 天 / 10GB 总量 / US、JP、SG、DE / 仅 USDT ERC20），仅通过 `POST /trial/order` 下单。本仓库为 Agent 提供统一入口：通过 Content API 读取站点手册与政策，并在登录后通过站点 API 操作用户账号、订单、USDT 支付、储值卡、VPN 订阅与推荐奖励。
 
 > 站点：<https://nmcloud.space/>  
 > API Base：<https://api.nmcloud.space>  
@@ -43,7 +43,7 @@ curl -sS "$ANONY_BASE/skus/list?data=%7B%7D" \
   -H "Authorization: Bearer $ANONY_TOKEN"
 ```
 
-响应统一为 `{"result":0,"data":...}`，`result=0` 表示成功。读接口支持 `GET ?data=<URL-encoded JSON>` 与 `POST` JSON body；密码路由使用 `POST` JSON。价格单位为毫美元（1 USD = 1000）；USDT 支付金额为微美元字符串（1 USD = 1,000,000）。
+响应统一为 `{"result":0,"data":...}`，`result=0` 表示成功。读接口支持 `GET ?data=<URL-encoded JSON>` 与 `POST` JSON body；密码路由使用 `POST` JSON，体验包下单仅使用 `POST /trial/order` JSON（先用 `GET /trial/status` 查询可购状态）。价格单位为毫美元（1 USD = 1000）；USDT 支付金额为微美元字符串（1 USD = 1,000,000）；槽位金额为 0.001 步长，统一支付时限 1 小时。
 
 ## 在 Agent 中使用
 

@@ -84,10 +84,34 @@ curl -sS "$ANONY_BASE/vpn/list?data=%7B%7D" \
 Payment notes:
 
 - External payment is **USDT on ERC20 only**; TRC20 and other networks are not credited.
-- Transfer the exact slot amount (including unique decimals) before `user_deadline`; overpay/underpay will not auto-match.
+- Transfer the exact slot amount (0.001-step, display/copy 3 decimals) before `user_deadline` (unified 1-hour window); overpay/underpay will not auto-match.
 - Prepaid card balances and credits are internal account balances used to deduct orders; they are not external payment channels.
 
-## 6. Errors
+## 6. $1 Trial package (POST-only; confirm with the user first)
+
+```bash
+# 1) Check trial availability (GET read) — shows limits, whitelist, and reason when unavailable
+curl -sS "$ANONY_BASE/trial/status?data=%7B%7D" \
+  -H "Authorization: Bearer $ANONY_TOKEN"
+
+# 2) Create the trial order: POST JSON only (GET /trial/order is rejected)
+curl -sS -XPOST "$ANONY_BASE/trial/order" \
+  -H "Authorization: Bearer $ANONY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"device_id":"agent-device-1"}'
+
+# 3) Request the $1 USDT slot (value is 1.000–1.099, 3 decimals)
+curl -sS "$ANONY_BASE/payments/usdt?data=%7B%22orderid%22%3A123%7D" \
+  -H "Authorization: Bearer $ANONY_TOKEN"
+```
+
+Trial notes:
+
+- Trial is standalone: 3 days / 10GB total / US/JP/SG/DE / USDT ERC20 only / $1, no auto-renewal or merging into paid subscriptions.
+- One successful trial per account lifetime; per-IP/device/payer/daily/campaign/seat/global-traffic limits apply to web and Agent API equally; IP whitelist does not exempt account lifetime or daily/campaign/seat/traffic limits.
+- The trial SKU is rejected by `/orders/create`; use `POST /trial/order` only. Payment window is 1 hour; after timeout the order is closed and a new order is required. Late transfers within the 24-hour grace window are matched to the original expired order and go to `PAYMENT_REVIEW` for admin recovery/refund, not `UNMATCHED`.
+
+## 7. Errors
 
 - `result` is `0` on success; unified response is `{"result":number,"data":...}`.
 - `999` — unauthenticated / invalid or revoked token; `9991` — bad params or rate limit; `9990` — internal error.

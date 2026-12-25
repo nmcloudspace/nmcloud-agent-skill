@@ -17,6 +17,8 @@
 - [User guide (中文)](https://nmcloud.space/zh/guide/user/)
 - [Agent overview (English)](https://nmcloud.space/agent-overview/)
 - [Agent overview (中文)](https://nmcloud.space/zh/agent-overview/)
+- [Agent SKILL page (English)](https://nmcloud.space/agent-skill/)
+- [Agent SKILL 页面（中文）](https://nmcloud.space/zh/agent-skill/)
 - [Help Center](https://nmcloud.space/help)
 - [Agent policy](https://nmcloud.space/help#agent-policy)
 
@@ -27,5 +29,13 @@
 - [Agent overview 中文](https://nmcloud.space/agent-overview.md) / [English](https://nmcloud.space/agent-overview.en.md)
 - [Help FAQ 中文](https://nmcloud.space/help-faq.md) / [English](https://nmcloud.space/help-faq.en.md)
 - [User API guide 中文](https://nmcloud.space/api-user.md) / [English](https://nmcloud.space/api-user.en.md)
+- [Agent SKILL 中文](https://nmcloud.space/agent-skill.md) / [English](https://nmcloud.space/agent-skill.en.md)
+
+## Agent SKILL and repositories
+
+- [NMCloud Agent SKILL repository](https://github.com/nmcloudspace/nmcloud-agent-skill)
+- [NMCloud VPN Agent SKILL (VPN-focused alias)](https://github.com/nmcloudspace/nmcloud-vpn-skill)
+- Install full Skill: `npx skills add nmcloudspace/nmcloud-agent-skill --skill nmcloud`
+- Install VPN alias: `npx skills add nmcloudspace/nmcloud-vpn-skill`
 
 Full public documentation: https://nmcloud.space/llms-full.txt

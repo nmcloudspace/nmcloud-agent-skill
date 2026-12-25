@@ -1,7 +1,7 @@
 # NMCloud Public Documentation
 
 > Canonical site: https://nmcloud.space/
-> Content version: 2026-12-19-15bbb068e179d20c
+> Content version: 2026-12-19-728aaae286e88693
 
 # User Guide / 用户操作手册
 
@@ -64,9 +64,9 @@ The page shows buttons according to card ownership and status. If a button is mi
 ## Buying VPN and payment
 
 1. **Choose a plan** — Standard plans: monthly $19 / quarterly $52 / yearly $183; 230GB/month, reset every 30 days (unused traffic does not roll over); static residential ISP exits in US / JP / SG / DE. Available plans follow Home.
-2. **USDT (ERC20) payment** — The only external payment method. Transfer within 30 minutes using the exact amount shown in the dialog; ERC20 only—never use TRC20 or other networks. Provisioning is automatic, usually within 1–2 minutes after confirmation.
+2. **USDT (ERC20) payment** — The only external payment method. Transfer within 60 minutes using the exact amount shown in the dialog; ERC20 only—never use TRC20 or other networks. Provisioning is automatic, usually within 1–2 minutes after confirmation.
 3. **Card balance payment** — Activated card balances are combined into Card Balance. Select Prepaid Card balance when buying VPN. If the balance is insufficient the option may be unavailable—activate more cards or use USDT.
-4. **Payment not credited or timed out** — After timeout, click Restart payment in the dialog. If you transferred but it was not credited, keep the transaction hash (TXID) and contact support via Messages → Contact Support with the order ID and TXID.
+4. **Payment not credited or timed out** — After timeout the order is closed; click Reorder in the dialog to place a new order. If you transferred but it was not credited, keep the transaction hash (TXID) and contact support via Messages → Contact Support with the order ID and TXID.
 
 ## VPN daily use
 
@@ -177,9 +177,9 @@ After signing in, open Messages → Contact Support and provide your username, o
 ## 购买 VPN 与支付
 
 1. **选择套餐** — 标准版：月付 $19 / 季付 $52 / 年付 $183；230GB/月，每 30 天重置（未用不结转）；静态住宅 ISP 多国出口 US / JP / SG / DE。具体可售套餐以首页为准。
-2. **USDT（ERC20）支付** — 唯一对外链上支付方式。请在 30 分钟内按弹窗显示的金额转账；只使用 ERC20，不要使用 TRC20 等其他网络；支付确认后通常 1–2 分钟自动开通。
+2. **USDT（ERC20）支付** — 唯一对外链上支付方式。请在 60 分钟内按弹窗显示的金额（保留 3 位小数）转账；只使用 ERC20，不要使用 TRC20 等其他网络；支付确认后通常 1–2 分钟自动开通。
 3. **储值卡余额支付** — 已激活的储值卡余额合并计入「储值余额」；购买 VPN 时支付方式选择「储值卡余额」。余额不足时页面可能无法选择该方式，请激活更多储值卡或改用 USDT。
-4. **支付未到账或超时** — 超时后可在支付弹窗点击「重新发起支付」；已转账但未到账，请保留交易哈希（TXID），通过「消息中心 → 联系客服」提交订单号和交易哈希。
+4. **支付未到账或超时** — 超时后原订单会关闭，请在支付弹窗点击「重新下单」；已转账但未到账，请保留交易哈希（TXID），通过「消息中心 → 联系客服」提交订单号和交易哈希。
 
 ## VPN 日常使用
 
@@ -245,10 +245,19 @@ After signing in, open Messages → Contact Support and provide your username, o
 ## USDT payment
 
 - ERC20 (Ethereum) only; never use TRC20 or other networks.
-- Each order gets an amount with a unique decimal; transfer the exact amount shown in the payment dialog within 30 minutes.
+- Each order gets an amount with a unique 3-decimal offset; transfer the exact amount shown in the payment dialog within 60 minutes.
 - Overpayment, underpayment or late transfers may not be credited; network fees are paid by the payer.
 - The system provisions automatically after confirmation, usually within 1–2 minutes.
-- After timeout, restart payment. If you transferred but it is not credited, keep the transaction hash (TXID) and contact support.
+- After timeout the order is closed; click Reorder in the payment dialog to place a new order. If you transferred but it is not credited, keep the transaction hash (TXID) and contact support.
+
+## Trial package
+
+- Independent trial product: $1 / 3 days (exactly 72 hours after activation) / 10GB total / US, JP, SG, DE static residential ISP exits; USDT (ERC20) only, no auto-renewal, no refund, no conversion to a standard plan, one successful purchase per account lifetime.
+- The trial shares the same 60-minute payment window and exact 3-decimal amount (e.g. $1.000–$1.099) as standard plans; after timeout the order closes, click Reorder in the payment dialog, and do not restart payment on the same order.
+- After a trial order times out, its payment slot keeps the original order association for a 24-hour late-payment grace window: USDT arriving in that window is matched to the original trial order and enters Payment Review instead of being silently lost or marked unmatched. An admin can verify and restore delivery or refund manually; keep the TXID and contact support, and do not pay an expired order again.
+- Trial limits (account, device, payer address, daily/campaign/IP, concurrent seats, global traffic) are isolated from standard plans; Payment Review orders do not count toward paid/sold totals but retain a seat until an admin recovers or rejects them.
+- Concurrent trial seats are bounded by the hard safety line min(admin config, floor(total seats × 20%), 8); admins can only lower it and cannot exceed the 20% / 8-seat hard caps.
+- Refer to the Trial page and API responses for instructions and current availability.
 
 ## Prepaid cards
 
@@ -308,10 +317,19 @@ After signing in, open Messages → Contact Support and provide your username, o
 ## USDT 支付
 
 - 仅支持 ERC20（以太坊）网络，不要使用 TRC20 等其他网络。
-- 系统为每笔订单分配带唯一分位的金额，请严格按支付弹窗显示的金额在 30 分钟内完成转账。
+- 系统为每笔订单分配带唯一千分位的金额（保留 3 位小数），请严格按支付弹窗显示的金额在 60 分钟内完成转账。
 - 多付、少付或超时可能导致不到账；网络手续费由付款方承担。
 - 支付确认后系统自动开通，通常 1–2 分钟内生效。
-- 超时后可重新发起支付；已转账但未到账，请保留交易哈希（TXID）并联系客服。
+- 超时后原订单会关闭，请在支付弹窗点击「重新下单」；已转账但未到账，请保留交易哈希（TXID）并联系客服。
+
+## 体验包
+
+- 独立体验商品：$1 / 3 天（激活后精确 72 小时）/ 10GB 总量 / US / JP / SG / DE 静态住宅 ISP 出口；仅支持 USDT（ERC20），不自动续费、不退款、不转入正式套餐，每账号终生仅可成功购买 1 次。
+- 体验包与标准套餐共用同一套 60 分钟支付时限与 3 位小数精确金额（如 $1.000–$1.099）；超时后原订单关闭，请在支付弹窗点击「重新下单」，不支持原单再次发起支付。
+- 体验订单超时关闭后，原支付槽位保留 24 小时迟到付款关联：此窗口内到账的 USDT 会关联原体验订单并进入「支付待复核」（不会静默丢失或标记无主款），由管理员核实后恢复开通或人工退款；如已转账请保留交易哈希并联系客服，不要向已过期订单重复付款。
+- 体验限额（账号、设备、支付地址、每日/累计/IP、并发席位、全局流量）与正式套餐隔离；「支付待复核」订单不计入已售/付费统计，但保留席位，需管理员恢复或拒绝后才释放。
+- 并发体验席位受硬安全线 min(管理员配置, floor(总席位×20%), 8) 限制，管理员只能调低，不能突破 20%/8 席硬上限。
+- 使用说明与当前可购状态以「体验包」页面及接口返回为准。
 
 ## 储值卡
 
@@ -662,7 +680,7 @@ This guide is for agents operating user accounts, products, orders, payment, pre
    {"skuid":1,"pay_type":"PAYMENT_TYPE_USDT","pay_src":"PAYMENT_SRC_IDX","amount":1}
    ```
    Returns `order_id`.
-3. `GET /payments/usdt?data={"orderid":123}` returns `addr`, `value` (micro-USDT string), `user_deadline` (30-minute ms deadline).
+3. `GET /payments/usdt?data={"orderid":123}` returns `addr`, `value` (micro-USDT string), `user_deadline` (unified 1-hour ms deadline; display/copy 3 decimals).
 4. Transfer exactly `value` without conversion, ERC20 only, before `user_deadline`; no overpay/underpay/late transfer or other network.
 5. Poll `GET /orders/get?data={"orderid":123}` about every 5 seconds until `order.pay_completedtime > 0`.
 6. `GET /vpn/list?data={}` to obtain and deliver the subscription link.
@@ -759,7 +777,7 @@ If a token leaks, revoke it and issue a new one via `/ano/agent/register`; gatew
    {"skuid":1,"pay_type":"PAYMENT_TYPE_USDT","pay_src":"PAYMENT_SRC_IDX","amount":1}
    ```
    返回 `order_id`。
-3. `GET /payments/usdt?data={"orderid":123}` 获取 `addr`、`value`（微美元字符串）、`user_deadline`（30 分钟毫秒截止）。
+3. `GET /payments/usdt?data={"orderid":123}` 获取 `addr`、`value`（微美元字符串）、`user_deadline`（统一 1 小时毫秒截止；金额展示/复制保留 3 位小数）。
 4. 严格按 `value` 原样转账（不要换算），只使用 ERC20 网络，在 `user_deadline` 前完成；不要多付、少付、迟到或使用其他网络。
 5. 建议每 5 秒轮询 `GET /orders/get?data={"orderid":123}`，直到 `order.pay_completedtime > 0`。
 6. `GET /vpn/list?data={}` 获取订阅地址并交付给用户。
@@ -814,3 +832,13 @@ USDT 支付常见异常：无可用收款地址、订单超时、金额/网络�
 
 
 ---
+
+# Agent SKILL and repositories
+
+- Agent SKILL page (English): https://nmcloud.space/agent-skill/
+- Agent SKILL 页面（中文）: https://nmcloud.space/zh/agent-skill/
+- Agent SKILL Markdown: https://nmcloud.space/agent-skill.en.md (English), https://nmcloud.space/agent-skill.md (中文)
+- Main repository: https://github.com/nmcloudspace/nmcloud-agent-skill
+- VPN-focused alias: https://github.com/nmcloudspace/nmcloud-vpn-skill
+- Install: npx skills add nmcloudspace/nmcloud-agent-skill --skill nmcloud
+- Install VPN alias: npx skills add nmcloudspace/nmcloud-vpn-skill

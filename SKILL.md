@@ -67,6 +67,16 @@ curl -s "$ANONY_BASE/content/doc?data=%7B%22slug%22%3A%22agent-guide%22%2C%22lan
 4. **Call business APIs** using `Authorization: Bearer $ANONY_TOKEN`; follow `api-user` / `api-agent` for exact paths, bodies, flows and errors.
 5. **Confirm write/payment actions with the user first** (orders, USDT transfers, activation, transfer, claim activation), following amount/deadline/permission rules.
 
+## $1 3-Day Trial package (dedicated POST endpoint)
+
+- Trial is a standalone SKU (3 days / 10GB total / US/JP/SG/DE / USDT ERC20 only, $1); it never merges with or extends a paid subscription and does not auto-renew.
+- Check availability with `GET /trial/status?data={}` (or `POST /trial/status` JSON) and create the order with `POST /trial/order` JSON body `{"device_id":"..."}`. **GET `/trial/order` is rejected**; the generic `/orders/create` endpoint rejects the trial SKU.
+- Web and Agent API (Bearer or cookie) share the same endpoint and the same limits: one successful trial per account (lifetime), one active/pending trial per account/device, per-IP 24h/lifetime counts, optional per-IP whitelist (IP-only; account lifetime is never exempt), daily (UTC+8) and campaign total limits, concurrent trial seats, global trial daily traffic (30GB default), and paid-user priority protection. The trial SKU is never shown in public pricing or the normal SKU list.
+- Admin-created trial SKUs must keep the invariant: price 1000 millidollars ($1), `DELIVER_TYPE_VPN`, USDT only, `traffic_gb=10`, `duration_days=3`, and all registered roles (REGULAR/AGENT/ADMIN); trial SKU price/type/payment/roles/config are immutable.
+- Payment window is **1 hour** (same as normal USDT slots); after timeout the order is closed and the UI asks the user to place a new order (same-order restart is not supported). Trial holds a seat while reserved; expiry releases the reservation without consuming the account lifetime quota.
+- Late-payment grace: a timed-out/rejected trial slot keeps its original order association for a 24-hour grace window and is not reused immediately. A late USDT transfer within that window is matched to the original trial order and enters `PAYMENT_REVIEW` (not `UNMATCHED`); admins can inspect it and either `recover_paid` (consumes current quota/limits) or reject/refund manually.
+- Always confirm the trial purchase and USDT transfer with the user first; show amount, network (ERC20) and deadline. Never automate or batch-buy trials, and never use a trial to bypass risk controls or per-account rules. If a transfer is late, keep the tx hash/order id and contact support; do not send another payment to an expired order.
+
 ## Safety boundaries
 
 - Act only on the user's own account and only when the user explicitly requests the action. Do not auto-register accounts, auto-apply to the agent program, purchase cards, create redemption links/QR codes, activate/transfer cards, or bind referrals on your own initiative.
@@ -80,9 +90,9 @@ curl -s "$ANONY_BASE/content/doc?data=%7B%22slug%22%3A%22agent-guide%22%2C%22lan
 
 ## Common contract and errors
 
-- Reads default to `GET + ?data=<URL-encoded JSON>`; `POST + JSON body` is also supported (except password routes).
+- Reads default to `GET + ?data=<URL-encoded JSON>`; `POST + JSON body` is also supported (except password routes). Trial order creation is **POST-only** (`POST /trial/order` JSON).
 - Unified response: `{"result":0,"data":...}`; `result=0` is success.
-- Prices are millidollars (1 USD=1000); USDT amounts are micro-dollar strings (1 USD=1,000,000).
+- Prices are millidollars (1 USD=1000); USDT amounts are micro-dollar strings (1 USD=1,000,000); USDT slot payments use 0.001-step amounts (display/copy 3 decimals, e.g. $1.000–$1.099) and a unified 1-hour deadline.
 - `999` unauthenticated/invalid or revoked token; `9991` bad params/rate limit; `9990` internal error; `404` unknown endpoint.
 
 ## Current content slugs (catalog is authoritative)

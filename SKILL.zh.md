@@ -66,6 +66,16 @@ curl -s "$ANONY_BASE/content/doc?data=%7B%22slug%22%3A%22agent-guide%22%2C%22lan
 4. **按对应 API 文档调用业务接口**：使用 `Authorization: Bearer $ANONY_TOKEN`；接口路径、请求参数、错误与步骤以 `api-user` / `api-agent` 文档为准。
 5. **需要用户确认的资金/写操作**：下单、USDT 支付、激活、转送、兑换链接激活等必须先获得用户明确确认，并严格遵守文档中的金额、时限和权限。
 
+## $1 三天体验包（专用 POST 入口）
+
+- 体验包是独立 SKU（3 天 / 10GB 总量 / US、JP、SG、DE / 仅 USDT ERC20 / $1），不合并、不顺延正式订阅，不自动续费。
+- 先用 `GET /trial/status?data={}`（或 `POST /trial/status` JSON）查询可购状态，再用 `POST /trial/order` JSON（body `{"device_id":"..."}`）创建体验订单。**GET `/trial/order` 会被拒绝**；通用 `/orders/create` 拒绝体验 SKU。
+- 网页端与 Agent API（Bearer 或 Cookie）共用同一接口与同一套限额：每账号终生 1 次成功购买、同账号/设备不可重复进行中、每来源 IP 24h/累计次数、可选 IP 白名单（仅 IP 白名单；账号终生次数不可豁免）、每日（UTC+8）与活动累计上限、并发体验席位、全局体验日流量（默认 30GB）与付费优先保护。体验 SKU 不出现在公开定价或普通 SKU 列表。
+- 管理端创建/更新体验 SKU 必须满足不变量：价格 1000 毫美元（$1）、`DELIVER_TYPE_VPN`、仅 USDT、`traffic_gb=10`、`duration_days=3`、全部注册角色（REGULAR/AGENT/ADMIN）；体验 SKU 的价格/类型/支付方式/角色/发货参数不可修改。
+- 支付时限为 **1 小时**（与正式 USDT 槽位统一）；超时后原订单关闭，前端引导重新下单（不支持同单重新发起支付）。体验预占期间占用席位；超时释放预占且不消耗账号终生次数。
+- 迟到付款宽限：超时/拒绝的体验槽位保留原订单关联 24 小时，期间不立即复用；宽限窗内迟到的 USDT 转账会匹配到原体验订单并进入 `PAYMENT_REVIEW`（不会落入 `UNMATCHED`），管理员可查看并执行 `recover_paid`（按当前配额/限额消费后恢复）或拒绝/人工退款。
+- 购买和 USDT 转账前必须先向用户展示金额、网络（ERC20）与截止时间并取得明确确认；不得自动或批量购买体验包，不得用体验包绕过风控和账号规则。若已逾期转账，请保留交易哈希/订单号并联系客服，不要向已过期订单二次转账。
+
 ## 内容与操作边界
 
 - 只操作当前用户自己的账号，且仅在用户明确要求时执行；不得自动注册账号、自动申请代理、购买储值卡、生成兑换链接/二维码、激活/转送卡片或绑定推荐关系。
@@ -79,9 +89,9 @@ curl -s "$ANONY_BASE/content/doc?data=%7B%22slug%22%3A%22agent-guide%22%2C%22lan
 
 ## 通用契约与错误
 
-- 读接口默认 `GET + ?data=<URL-encoded JSON>`，也支持 `POST + JSON body`（密码路由除外）。
+- 读接口默认 `GET + ?data=<URL-encoded JSON>`，也支持 `POST + JSON body`（密码路由除外）；体验下单仅支持 **POST**（`POST /trial/order` JSON）。
 - 响应统一 `{"result":0,"data":...}`；`result=0` 成功。
-- 价格单位：毫美元（1 USD=1000）；USDT 金额为微美元字符串（1 USD=1,000,000）。
+- 价格单位：毫美元（1 USD=1000）；USDT 金额为微美元字符串（1 USD=1,000,000）；USDT 槽位金额为 0.001 步长（展示/复制 3 位小数，如 $1.000–$1.099），统一支付时限 1 小时。
 - `999` 未认证/Token 无效或吊销；`9991` 参数错误/限频；`9990` 内部错误；`404` 接口不存在。
 
 ## 现有内容 slug（由 Content API catalog 为准）
